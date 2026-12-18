@@ -31,7 +31,23 @@ function run(){
     out.innerHTML += "\nMera game jaldi aa raha hai - Speed King!";
   } else if(c === "clear"){
     out.innerHTML = "";
-  } else {
+  } else {} else if(c.startsWith("nmap ")){
+    let site = c.replace("nmap ", "");
+    out.innerHTML += "\n[*] Asli Nmap scan ho raha hai... " + site;
+    fetch("https://api.hackertarget.com/nmap/?q=" + site)
+    .then(r => r.text())
+    .then(data => {
+        out.innerHTML += "\n" + data;
+    });
+} else if(c.startsWith("whois ")){
+    let site = c.replace("whois ", "");
+    out.innerHTML += "\n[*] Asli Whois la raha hu... " + site;
+    fetch("https://rdap.org/domain/" + site)
+    .then(r => r.json())
+    .then(data => {
+        out.innerHTML += "\n[+] Domain: " + data.ldhName;
+        out.innerHTML += "\n[+] Status: " + data.status;
+    });
     out.innerHTML += "\nCommand nahi mili. 'help' likh ke dekh.";
   }
   input.value = "";
