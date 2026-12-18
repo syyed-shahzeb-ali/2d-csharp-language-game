@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Shahzeb Terminal</title>
+<style>
+body { background: black; color: #00ff00; font-family: monospace; padding: 15px; }
+input { background: black; color: white; border: none; outline: none; font-family: monospace; width: 70%; font-size: 16px; }
+#output { white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<div id="output">Welcome to Shahzeb Terminal
+Type 'help' and press Enter
+--------------------------</div>
+<br>
+$ <input id="cmd" autofocus onkeydown="if(event.key==='Enter'){run()}">
+<script>
+function run(){
+  let input = document.getElementById("cmd");
+  let out = document.getElementById("output");
+  let c = input.value.toLowerCase();
+  out.innerHTML += "\n$ " + c;
+
+  if(c === "help"){
+    out.innerHTML += "\nCommands: help, about, clear, hello, game";
+  } else if(c === "about"){
+    out.innerHTML += "\nMera naam Shahzeb hai. Main 14 saal ka coder hu. Ye terminal maine khud banaya hai.";
+  } else if(c === "hello"){
+    out.innerHTML += "\nHello bhai! Kaise ho?";
+  } else if(c === "game"){
+    out.innerHTML += "\nMera game jaldi aa raha hai - Speed King!";
+  } else if(c === "clear"){
+    out.innerHTML = "";
+  } else {
+    out.innerHTML += "\nCommand nahi mili. 'help' likh ke dekh.";
+  }
+  input.value = "";
+  window.scrollTo(0, document.body.scrollHeight);
+}
+</script>
+</body>
+</html>
