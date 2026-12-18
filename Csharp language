@@ -1,1 +1,35 @@
 Assets/Scripts/PlayerCar.cs
+using UnityEngine;
+
+public class PlayerCar : MonoBehaviour
+{
+    public float moveSpeed = 8f;
+    public float minX = -2.5f;
+    public float maxX = 2.5f;
+
+    void Update()
+    {
+        float input = Input.GetAxisRaw("Horizontal"); // Keyboard: A/D ya Arrow keys
+
+        // Phone touch: screen ke left half par tap = left, right half = right
+        if (Input.touchCount > 0)
+        {
+            Touch t = Input.GetTouch(0);
+            input = t.position.x < Screen.width / 2f ? -1f : 1f;
+        }
+
+        Vector3 pos = transform.position;
+        pos.x += input * moveSpeed * Time.deltaTime;
+        pos.x = Mathf.Clamp(pos.x, minX, maxX);
+        transform.position = pos;
+    }
+
+    void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.CompareTag("Obstacle"))
+        {
+            GameManager.Instance.GameOver();
+        }
+    }
+}
+
