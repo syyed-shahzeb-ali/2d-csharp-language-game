@@ -1,0 +1,10 @@
+pkg Install-y
+pkg update-y
+pkg upgrade-y
+pkg install proot-distro-y
+pkg install python-lxml-y 
+pkg install hollywood-y
+pkg install python git clone
+pkg install python-y
+proot-distro install kali-nethunter
+proot-distro login kali-rolling
